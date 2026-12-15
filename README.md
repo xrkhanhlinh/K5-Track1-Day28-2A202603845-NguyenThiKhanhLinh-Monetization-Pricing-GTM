@@ -92,32 +92,46 @@ flowchart LR
 
 ## 1. Thông tin người nộp
 
-- Họ và tên: <!-- Điền -->
-- Mã học viên: <!-- Điền -->
-- Lớp: <!-- Điền -->
-- Bài đã chọn: <!-- Điền: "A · Trợ lý tư vấn buổi tối", "B · Harbor Docs" hoặc "C · tên sản phẩm của bạn" -->
-- Link Google Sheet (quyền xem): <!-- Điền: link ở chế độ ai có link cũng xem được; làm bằng Excel thì ghi "Không dùng Google Sheets" -->
+- Họ và tên: Nguyễn Thị Khánh Linh
+- Mã học viên: 2A202603845
+- Lớp: K5 · Track 1
+- Bài đã chọn: A · Trợ lý tư vấn buổi tối — Ca Tối AI
+- Link Google Sheet (quyền xem): Không dùng Google Sheets. Bài tính trong [3-cost-price.xlsx](ngay-28/3-cost-price.xlsx).
 
-**Ba dòng trả lời nhà đầu tư** (viết ở Trạm 6, mỗi dòng một câu, có số):
+**Ba dòng trả lời nhà đầu tư**:
 
-- Dòng 1 · Ai trả tiền, trả theo cái gì: <!-- Điền -->
-- Dòng 2 · Mỗi đơn vị có lãi không: <!-- Điền: con số chứng minh -->
-- Dòng 3 · Gặp khách ở đâu, vì sao họ tin: <!-- Điền -->
+- Dòng 1 · Ai trả tiền, trả theo cái gì: Giám đốc trung tâm duyệt từ ngân sách nhân sự tư vấn, trả 6.000đ cho một hội thoại AI hoàn thành sau đối soát; ở 2.100 job/tháng, hóa đơn là 12,6 triệu đồng theo tình huống đề A.
+- Dòng 2 · Mỗi đơn vị có lãi không: Tổng COGS 3.823.392đ chia 2.100 job ra 1.820,66đ/job, bán 6.000đ có biên gộp 69,66%; containment giữ biên 60% là 53,10%, còn giữ sàn 3× cần 63,72%.
+- Dòng 3 · Gặp khách ở đâu, vì sao họ tin: Founder bán trực tiếp khi giám đốc nhìn hàng chờ Zalo OA/fanpage buổi tối; CAC 25 triệu so ngân sách 105,32 triệu, kèm mô hình kinh tế và bản nháp kiểm soát rủi ro, còn eval, DPA và thử xuất/xóa phải hoàn tất trước pilot.
 
 | Phần | Ở đâu |
 |---|---|
-| Trạm 1–5 | [`ngay-28/1-who-pays.md`](ngay-28/1-who-pays.md) đến [`ngay-28/5-trust.md`](ngay-28/5-trust.md) |
-| Phép tính Trạm 3–4 | [`ngay-28/3-cost-price.xlsx`](ngay-28/3-cost-price.xlsx): tab `cost`, `price`, `channel` |
-| Trạm 6 · One-Pager | [`ngay-28/ONE-PAGER.md`](ngay-28/ONE-PAGER.md) |
-| AI log | [`ngay-28/AI_SUPPORT_LOG.md`](ngay-28/AI_SUPPORT_LOG.md) |
+| Trạm 1 | [1-who-pays.md](ngay-28/1-who-pays.md) |
+| Trạm 2 | [2-value-metric.md](ngay-28/2-value-metric.md) |
+| Trạm 3 | [3-cost-price.md](ngay-28/3-cost-price.md), [bảng tính](ngay-28/3-cost-price.xlsx) |
+| Trạm 4 | [4-channel.md](ngay-28/4-channel.md) |
+| Trạm 5 | [5-trust.md](ngay-28/5-trust.md), [hồ sơ pilot đề xuất](ngay-28/EVIDENCE_PACK.md) |
+| Trạm 6 | [ONE-PAGER.md](ngay-28/ONE-PAGER.md) |
+| Bản một trang để xem/in | [ONE-PAGER.pdf](ngay-28/ONE-PAGER.pdf) — xuất từ cùng nội dung Markdown, đã kiểm tra vừa một trang A4 |
+| Nhật ký AI | [AI_SUPPORT_LOG.md](ngay-28/AI_SUPPORT_LOG.md) |
+
+**Tính chất số liệu:** Số kinh tế là tình huống giả định đề A; mục tiêu 90 ngày và chính sách pilot là đề xuất có lý do, chưa có khách thật hoặc kết quả triển khai. Giá hai sản phẩm so sánh đã được mở kiểm tra tại nguồn chính thức ngày 15/12/2026. Outcome chỉ là giả thuyết định giá có điều kiện, phải có eval và đối soát trước thu tiền thật.
 
 ## 2. Test người lạ
 
-Đưa ONE-PAGER cho một bạn khác đọc 2 phút. Bạn ấy phải trả lời được, không hỏi lại quá 3 câu: bạn bán gì, cho ai, tính tiền theo đơn vị nào; mỗi đơn vị có lãi không, con số nào chứng minh; gặp khách ở đâu, vì sao kênh đó.
+Đưa [ONE-PAGER](ngay-28/ONE-PAGER.md) cho một người khác đọc 2 phút. Người đọc cần nói được: bán gì/cho ai/đơn vị tính tiền; mỗi đơn vị có lãi không và số chứng minh; gặp khách ở đâu và vì sao kênh đó. Không hỏi lại quá 3 câu.
 
-- Người đọc: <!-- Điền: tên hoặc "bạn cùng lớp" -->
-- Trả lời được 3 câu mà không hỏi lại quá 3 câu: <!-- Điền: Có / Không -->
+- Người đọc: Bạn cùng lớp, theo xác nhận của học viên trong phiên làm việc ngày 15/12/2026.
+- Trả lời được 3 câu mà không hỏi lại quá 3 câu: Có — học viên xác nhận “bạn cùng lớp đều cho kết quả tốt”. Chưa có số lượng câu hỏi lại cụ thể được cung cấp; không tự bổ sung lời nhận xét của người đọc.
 
 | Câu bạn đọc hỏi lại | Bạn đã sửa gì trên ONE-PAGER |
 |---|---|
-| <!-- Điền --> | |
+| Không có câu hỏi cụ thể được cung cấp trong phản hồi “đều cho kết quả tốt”. | Giữ nội dung sau phản hồi tốt. Những sửa đã làm trước test: phân biệt cả tháng/ngoài giờ, ghi rõ số giả định, tách ngưỡng biên và sàn 3×. Không ghi các sửa này thành yêu cầu của người đọc. |
+
+Kết quả được ghi theo báo cáo của học viên, AI không quan sát trực tiếp buổi đọc. Khi có câu hỏi cụ thể hoặc số câu hỏi lại, cập nhật nguyên ý và ghi sửa tương ứng; không tự tạo phản hồi để điền bảng.
+
+**Đã tự rà soát bằng AI, chưa phải test người lạ:** Làm rõ số 3.000 là cả tháng, ghi 70% là giả định, tách ngưỡng biên 60% khỏi sàn 3× và ghi vốn trả CAC trước. Các sửa này đã có trong One-Pager.
+
+**Trước nộp:** Test đã được học viên báo kết quả tốt; đọc lại các giả định, chạy `py scripts/tom_tat.py` và `py scripts/kiem_nop_bai.py`, rồi commit/push lên `main` và nộp link repo trên LMS. Không có xác nhận đã nộp LMS trong bản này.
+
+**Kiểm chứng ngày 15/12/2026:** Bộ kiểm của lớp báo 0 lỗi, 0 cảnh báo. Đã tính lại bằng Microsoft Excel 16.0, thử containment 50%, biến thể HITL B, QA bằng 0, đầu vào thiếu và ngưỡng biên 60%, sau đó khôi phục đầu vào, lưu và mở lại file để kiểm tra. Công thức tự kiểm gốc, khóa bảo vệ và ba tab được giữ nguyên. Kết quả kiểm hình thức không thay thế việc giảng viên đánh giá lập luận hoặc bằng chứng thực tế.

@@ -28,5 +28,3 @@ Giá ghi bằng USD gốc, chưa cộng thuế, add-on hoặc tích hợp riêng
 - Phần nền cố định mua được: Không chọn hybrid. Không có phí nền ẩn; 4.200đ/cuộc hợp lệ, tối đa 3.000 cuộc/tháng. Chỉ nhận nhóm dự kiến 2.500–3.000 cuộc/tháng để phân bổ hạ tầng; ít dùng hơn phải báo giá lại bằng mô hình, không tự thu phí tối thiểu chưa thỏa thuận.
 
 **Quy tắc đối soát:** ID theo trung tâm và phiên; không thu trùng, spam, demo hoặc lỗi trước phản hồi. Chuyển người vẫn tính Usage nên phải nêu rõ trên báo giá. Ca sai do lỗi sản phẩm được rà để điều chỉnh hóa đơn theo hợp đồng. Không chia một nhu cầu thành nhiều phiên để tăng phí. Xem `evidence/ledger_test_results.json` và Trạm 1.
-
-**Thay đổi đã làm:** Mô hình Outcome 6.000đ/job ở bản đầu được thay toàn bộ bằng Usage 4.200đ/cuộc. Giá bán có đơn vị mới, còn chi phí/job hoàn thành vẫn chia đúng cho 2.100 job. Đây là thay đổi thực chất về hợp đồng và mẫu số doanh thu, không chỉ đổi tên Outcome thành Usage.

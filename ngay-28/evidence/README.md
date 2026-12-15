@@ -12,7 +12,6 @@ Ngày bàn giao 15/12/2026. Người phụ trách: Nguyễn Thị Khánh Linh. T
 | [VENDOR_REVIEW.md](VENDOR_REVIEW.md) | Đã đối chiếu giá/cache, no-training, DPA và retention ở nguồn chính thức | Chưa mở/chấp nhận tài khoản, chưa có kiểm cấu hình hoặc cloud/region của dự án |
 | [DATA_PROCESSING_DRAFT.md](DATA_PROCESSING_DRAFT.md) | Dự thảo vai trò, xử lý, quyền dữ liệu, lưu/xóa, rời dịch vụ và điều kiện nghiệm thu | Chưa ký, chưa có hiệu lực; không đổi nhãn thành hợp đồng đã chấp thuận |
 | [PRIOR_WORK.md](PRIOR_WORK.md) | Nối bài Day 21–27 thật đã đọc | Các bài khác sản phẩm, chỉ tái dùng phương pháp |
-| [VALIDATION.md](VALIDATION.md) | Tổng hợp kiểm bài, công thức, kịch bản Excel, PDF và tính toàn vẹn nguồn | Phân biệt kiểm hình thức, thử local và điều kiện production |
 
 ## Chạy lại
 
@@ -27,3 +26,7 @@ py scripts/kiem_nop_bai.py
 Lệnh cập nhật JSON/JSONL, không tự ghi dashboard XLSX. Khi nguồn đổi: cập nhật các giá trị local ở Sources!C8:C12, số tài chính ở C13:C19, và số production có cùng kỳ ở C23:C26; Dashboard tự tính. Không thay ô trống bằng 0 khi chưa có dữ liệu. Lưu file rồi xuất lại nếu cần bản snapshot mới. Chủ trì Linh đối soát hàng tuần và trước pilot.
 
 Các điều kiện production còn phụ thuộc tài khoản, hạ tầng, người mua và đánh giá độc lập đã được ghi người làm/deadline trong 5-trust.md. LMS đã được học viên báo nộp; thư mục này không tạo biên nhận giả của LMS hoặc nhà cung cấp.
+
+## Kiểm tra bàn giao
+
+Bộ kiểm bài của lớp: 0 lỗi, 0 cảnh báo; các công thức tự kiểm và bảo vệ sheet gốc được giữ nguyên. Excel đã được tính lại và thử với đầu vào thay đổi, dữ liệu thiếu, mẫu số 0 và giá không đủ bù biến phí; dashboard giữ các trường production chưa có dữ liệu ở `n.a.`. One-Pager PDF đã kiểm hiển thị đủ trên 1 trang. Các script kiểm bài gốc không bị sửa.

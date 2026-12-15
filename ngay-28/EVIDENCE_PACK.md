@@ -36,7 +36,7 @@ Các rule an toàn đã diễn tập trong môi trường tham chiếu local. Kh
 
 Bài thử local tạo SQLite và snapshot tổng hợp trong thư mục tạm, xuất CSV/JSON, đọc lại, chặn sai tenant, thu hồi quyền, xóa logic và lọc snapshot restore bằng tombstone. Dữ liệu tenant B giữ nguyên. Bản đã xuất do khách giữ được ghi riêng, không bị gọi là đã xóa. Không chứng minh xóa vật lý ổ đĩa hoặc xác nhận Anthropic/cloud đã xóa dữ liệu.
 
-Xem `evidence/data_lifecycle_results.json`, `DATA_PROCESSING_DRAFT.md`, `VENDOR_REVIEW.md`. Trước production, lặp lại trên dịch vụ và backup thật, chốt retention và receipt, Linh phụ trách trước 20/12/2026.
+Xem [kiểm dữ liệu](evidence/data_lifecycle_results.json), [dự thảo DPA](evidence/DATA_PROCESSING_DRAFT.md) và [thẩm định](evidence/VENDOR_REVIEW.md). Trước production, lặp lại trên dịch vụ và backup thật, chốt retention và receipt, Linh phụ trách trước 20/12/2026.
 
 ## 5. Eval và dashboard
 
@@ -49,4 +49,4 @@ Xem `evidence/data_lifecycle_results.json`, `DATA_PROCESSING_DRAFT.md`, `VENDOR_
 - [Nguồn phương pháp Day 21–27](evidence/PRIOR_WORK.md): đã đối chiếu, khác sản phẩm.
 - [Báo cáo eval](evidence/EVAL_REPORT.md), [sổ Usage](evidence/ledger_test_results.json), [kiểm dữ liệu](evidence/data_lifecycle_results.json).
 - [Dashboard](evidence/OPERATING_DASHBOARD.xlsx), [thẩm định nhà cung cấp](evidence/VENDOR_REVIEW.md), [dự thảo DPA](evidence/DATA_PROCESSING_DRAFT.md).
-- README ghi test người lạ và hỏi–đáp mô phỏng tách biệt. LMS đã nộp theo xác nhận của học viên; không có receipt LMS do AI kiểm trực tiếp.
+- README ghi phản hồi test người lạ theo xác nhận của học viên. LMS đã nộp theo xác nhận của học viên; không có receipt LMS do AI kiểm trực tiếp.

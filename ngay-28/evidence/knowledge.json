@@ -1,0 +1,12 @@
+{
+  "synthetic": true,
+  "version": "SYN-KB-20261215-v1",
+  "course": "A1",
+  "tuition_vnd": 6000000,
+  "schedule": "Mon/Wed 19:00",
+  "placement_fee_vnd": 0,
+  "placement_minutes": 30,
+  "slots": [
+    "SYN-SLOT-01"
+  ]
+}

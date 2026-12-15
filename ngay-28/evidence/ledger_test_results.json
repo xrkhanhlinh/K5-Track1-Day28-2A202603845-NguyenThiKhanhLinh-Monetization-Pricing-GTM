@@ -1,0 +1,14 @@
+{
+  "scope": "local synthetic ledger",
+  "valid_units": 30,
+  "completed_jobs": 13,
+  "duplicate_spam_demo_pre_response_error_excluded": true,
+  "tenant_key_isolated": true,
+  "late_reopen_and_handoff_remove_completion": true,
+  "reopen_removes_completion_not_usage": true,
+  "completion_waits_24h": true,
+  "virtual_clock_as_of": "2026-12-15T12:00:00+00:00",
+  "maturity_boundary_before_at_after_24h": true,
+  "unit_price_vnd": 4200,
+  "invoice_demo_vnd": 126000
+}

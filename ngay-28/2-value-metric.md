@@ -4,8 +4,8 @@
 
 | Trục | Mức (Thấp / Trung bình / Cao) | Bằng chứng (eval Day 21, log, …) |
 |---|---|---|
-| Attribution: đo được việc xong là nhờ AI không? | Trung bình | Ở cấp tác vụ, có thể đối chiếu người xử lý, tác vụ, ca chuyển và ca mở lại theo đặc tả EVIDENCE_PACK.md. Chưa có log thực hoặc báo cáo eval Day 21 để xác nhận chất lượng. 180 lịch × 30% đăng ký không chứng minh doanh thu tăng thêm nhờ AI. |
-| Autonomy: AI tự làm từ đầu tới cuối, hay cần người? | Trung bình | Đề A giả định 70% tự hoàn thành và 30% chuyển người. Bảng phạm vi Trạm 1 giữ ca khó, chốt học phí và khiếu nại cho người. Đây là tình huống giả định, không phải kết quả thử nghiệm của sản phẩm đã triển khai. |
+| Attribution: đo được việc xong là nhờ AI không? | Trung bình | Có bộ đếm Usage/job và log tham chiếu chạy được trên 30 ca tổng hợp, nhưng chưa có eval LLM hoặc log phụ huynh thật. Không chứng minh được học viên đăng ký do AI gây ra. Xem evidence/EVAL_REPORT.md và ledger_test_results.json. |
+| Autonomy: AI tự làm từ đầu tới cuối, hay cần người? | Trung bình | Đề A giả định 70% tự xong và 30% chuyển người. Bộ quy tắc local có 13/30 ca tự trả lời/đặt lịch mô phỏng, do bộ ca cố ý nhiều ngoại lệ; đây không phải ước lượng containment vận hành hoặc chất lượng Claude. |
 
 ## Hai sản phẩm thật để so
 
@@ -16,14 +16,17 @@
 
 Giá ghi bằng USD gốc, chưa cộng thuế, add-on hoặc tích hợp riêng; không lấy giá sản phẩm quốc tế làm neo cho trung tâm Việt Nam. Hai quy tắc đếm khác nhau, không so ngang một outcome của Fin với một hội thoại quota của Tidio. Đây cũng chưa là bằng chứng các dịch vụ hỗ trợ trực tiếp Zalo OA như phạm vi đề A.
 
+
 ## Decision Note (3 câu)
 
-1. Đơn vị chọn: Outcome ở cấp tác vụ, cụ thể một hội thoại AI hoàn thành theo Trạm 1, giá đề xuất 6.000đ; không bán theo học viên đăng ký hoặc doanh thu khóa học.
-2. Attribution và autonomy, bằng chứng: Cả hai hiện ở mức Trung bình vì đặc tả sự kiện mới cho khả năng đối soát, còn 70% containment là số giả định của đề A; chưa có eval và log thật, nên chưa đủ cơ sở thu tiền outcome trong vận hành thật.
-3. Lệch khỏi gợi ý của ma trận, lý do thị trường: Chọn outcome có điều kiện để thử mức sẵn lòng trả cho phần việc thực sự được nhận, kèm QA, cửa sổ mở lại và quyền tranh chấp; nếu pilot không xác minh được attribution và đếm ổn định thì dừng báo giá này, quay lại usage có hạn mức rồi tính lại toàn bộ mô hình.
+1. Đơn vị chọn: Usage, 4.200đ cho một hội thoại hợp lệ được tiếp nhận và xử lý một lần, gồm phiên chuyển người kèm ngữ cảnh, tối đa 3.000 cuộc/tháng; job AI hoàn thành vẫn là mẫu số chi phí và chỉ số chất lượng.
+2. Attribution và autonomy, bằng chứng: Cả hai ở mức Trung bình, vì bộ kiểm local chứng minh cách xử lý/đếm trên dữ liệu tổng hợp nhưng chưa chứng minh chất lượng LLM hoặc quan hệ nhân quả với đăng ký; Usage chỉ cần sự kiện sử dụng đối soát được thay vì đòi bằng chứng outcome chưa có.
+3. Lệch khỏi gợi ý của ma trận, lý do thị trường: Usage có hạn mức chia sẻ rủi ro lượng dùng theo thói quen mua gói hội thoại như Tidio, phù hợp AI còn chuyển người; chưa chọn Outcome hoặc hứa trả theo học viên đăng ký, chỉ xét đổi metric sau eval thật và đối soát ổn định.
 
 ## Nếu chọn hybrid
 
-- Phần nền cố định mua được: Không chọn hybrid. Giá hiện tại là 6.000đ/hội thoại AI hoàn thành, không thu một phí nền ngầm. Chỉ nhận nhóm 2.500–3.000 cuộc thử/tháng trong pilot để phân bổ hạ tầng. Công suất tối đa phải được thỏa thuận; chưa có giá vượt mức tự động.
+- Phần nền cố định mua được: Không chọn hybrid. Không có phí nền ẩn; 4.200đ/cuộc hợp lệ, tối đa 3.000 cuộc/tháng. Chỉ nhận nhóm dự kiến 2.500–3.000 cuộc/tháng để phân bổ hạ tầng; ít dùng hơn phải báo giá lại bằng mô hình, không tự thu phí tối thiểu chưa thỏa thuận.
 
-**Cổng trước thu tiền thật:** Hoàn tất eval độc lập với dữ liệu thử, chứng minh nguồn của câu trả lời, đối soát đầy đủ sự kiện và để trung tâm xác nhận cách tính hóa đơn. Nếu thiếu bằng chứng thì đây vẫn là giả thuyết định giá, không tự nhận đã đạt attribution cao. Việc chọn outcome khi chưa có bằng chứng thực là hạn chế cần ghi nhận theo RUBRIC §2.
+**Quy tắc đối soát:** ID theo trung tâm và phiên; không thu trùng, spam, demo hoặc lỗi trước phản hồi. Chuyển người vẫn tính Usage nên phải nêu rõ trên báo giá. Ca sai do lỗi sản phẩm được rà để điều chỉnh hóa đơn theo hợp đồng. Không chia một nhu cầu thành nhiều phiên để tăng phí. Xem `evidence/ledger_test_results.json` và Trạm 1.
+
+**Thay đổi đã làm:** Mô hình Outcome 6.000đ/job ở bản đầu được thay toàn bộ bằng Usage 4.200đ/cuộc. Giá bán có đơn vị mới, còn chi phí/job hoàn thành vẫn chia đúng cho 2.100 job. Đây là thay đổi thực chất về hợp đồng và mẫu số doanh thu, không chỉ đổi tên Outcome thành Usage.

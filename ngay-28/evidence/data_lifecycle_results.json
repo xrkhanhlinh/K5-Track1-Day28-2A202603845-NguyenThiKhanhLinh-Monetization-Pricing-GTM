@@ -1,0 +1,31 @@
+{
+  "scope": "temporary local SQLite and in-memory snapshot; no provider API or cloud backup",
+  "synthetic": true,
+  "checks_passed": 8,
+  "checks": [
+    "JSON/CSV round-trip: 3 records, fields and Vietnamese preserved",
+    "Cross-tenant export denied",
+    "Revoked tenant access denied",
+    "Logical delete: A absent from active database",
+    "Local snapshot purge: A absent from backup model",
+    "Restore respects deletion tombstone, including stale snapshot",
+    "Other tenant remains intact",
+    "Previously exported copies identified separately from service-side deletion"
+  ],
+  "export_records": 3,
+  "export_sha256": "6d1ac9232cfcdb7f870ccb1cb73768607d34894a8a516454b7f3239f2e98087b",
+  "export_fields": [
+    "tenant",
+    "id",
+    "message",
+    "source_version",
+    "created_at",
+    "resolved_by",
+    "handoff",
+    "processed",
+    "slot"
+  ],
+  "logical_delete_only": true,
+  "cloud_deletion_verified": false,
+  "provider_retention_verified_for_account": false
+}

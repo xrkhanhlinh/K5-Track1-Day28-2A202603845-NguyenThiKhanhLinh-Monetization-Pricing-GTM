@@ -1,0 +1,5 @@
+# Keep source receipts stable across checkout platforms.
+/scripts/pilot_reference.py text eol=lf
+/scripts/run_evidence.py text eol=lf
+# JSONL evidence is hashed byte-for-byte; use stable LF on every platform.
+/ngay-28/evidence/*.jsonl text eol=lf

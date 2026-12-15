@@ -96,42 +96,48 @@ flowchart LR
 - Mã học viên: 2A202603845
 - Lớp: K5 · Track 1
 - Bài đã chọn: A · Trợ lý tư vấn buổi tối — Ca Tối AI
-- Link Google Sheet (quyền xem): Không dùng Google Sheets. Bài tính trong [3-cost-price.xlsx](ngay-28/3-cost-price.xlsx).
+- Link Google Sheet (quyền xem): Không dùng Google Sheets. [Bảng tính](ngay-28/3-cost-price.xlsx).
 
 **Ba dòng trả lời nhà đầu tư**:
 
-- Dòng 1 · Ai trả tiền, trả theo cái gì: Giám đốc trung tâm duyệt từ ngân sách nhân sự tư vấn, trả 6.000đ cho một hội thoại AI hoàn thành sau đối soát; ở 2.100 job/tháng, hóa đơn là 12,6 triệu đồng theo tình huống đề A.
-- Dòng 2 · Mỗi đơn vị có lãi không: Tổng COGS 3.823.392đ chia 2.100 job ra 1.820,66đ/job, bán 6.000đ có biên gộp 69,66%; containment giữ biên 60% là 53,10%, còn giữ sàn 3× cần 63,72%.
-- Dòng 3 · Gặp khách ở đâu, vì sao họ tin: Founder bán trực tiếp khi giám đốc nhìn hàng chờ Zalo OA/fanpage buổi tối; CAC 25 triệu so ngân sách 105,32 triệu, kèm mô hình kinh tế và bản nháp kiểm soát rủi ro, còn eval, DPA và thử xuất/xóa phải hoàn tất trước pilot.
+- Dòng 1 · Ai trả tiền, trả theo cái gì: Giám đốc trung tâm duyệt ngân sách nhân sự tư vấn, trả Usage 4.200đ/cuộc hợp lệ, gồm chuyển người kèm ngữ cảnh, tối đa 3.000 cuộc/tháng tương đương 12,6 triệu đồng theo tình huống đề A.
+- Dòng 2 · Mỗi đơn vị có lãi không: COGS 3.839.161,73đ, chi phí/job hoàn thành 1.828,17đ ở 2.100 job, biên gộp 69,53%; sàn Usage 3.839,16đ, ngưỡng giữ biên 60% là 1.499,48 cuộc/tháng.
+- Dòng 3 · Gặp khách ở đâu, vì sao họ tin: Founder bán trực tiếp khi giám đốc thấy tin chờ trên OA/fanpage; CAC đề 25 triệu so ngân sách 105.130.059,26đ, kèm eval tham chiếu, dashboard, kiểm xuất/xóa local và nguồn chính sách nhà cung cấp.
 
 | Phần | Ở đâu |
 |---|---|
-| Trạm 1 | [1-who-pays.md](ngay-28/1-who-pays.md) |
-| Trạm 2 | [2-value-metric.md](ngay-28/2-value-metric.md) |
-| Trạm 3 | [3-cost-price.md](ngay-28/3-cost-price.md), [bảng tính](ngay-28/3-cost-price.xlsx) |
-| Trạm 4 | [4-channel.md](ngay-28/4-channel.md) |
-| Trạm 5 | [5-trust.md](ngay-28/5-trust.md), [hồ sơ pilot đề xuất](ngay-28/EVIDENCE_PACK.md) |
-| Trạm 6 | [ONE-PAGER.md](ngay-28/ONE-PAGER.md) |
-| Bản một trang để xem/in | [ONE-PAGER.pdf](ngay-28/ONE-PAGER.pdf) — xuất từ cùng nội dung Markdown, đã kiểm tra vừa một trang A4 |
+| Trạm 1–2 | [Ai trả tiền](ngay-28/1-who-pays.md), [Value metric](ngay-28/2-value-metric.md) |
+| Trạm 3–4 | [Chi phí/giá](ngay-28/3-cost-price.md), [Excel](ngay-28/3-cost-price.xlsx), [kênh](ngay-28/4-channel.md) |
+| Trạm 5 | [Trust](ngay-28/5-trust.md), [hồ sơ bằng chứng](ngay-28/EVIDENCE_PACK.md) |
+| Trạm 6 | [One-Pager](ngay-28/ONE-PAGER.md), [PDF một trang](ngay-28/ONE-PAGER.pdf) |
+| Bằng chứng chạy bổ sung | [Mục lục và phạm vi](ngay-28/evidence/README.md), [eval](ngay-28/evidence/EVAL_REPORT.md), [dashboard](ngay-28/evidence/OPERATING_DASHBOARD.xlsx) |
+| Nhà cung cấp và dữ liệu | [Thẩm định](ngay-28/evidence/VENDOR_REVIEW.md), [dự thảo DPA](ngay-28/evidence/DATA_PROCESSING_DRAFT.md), [receipt xuất/xóa local](ngay-28/evidence/data_lifecycle_results.json) |
 | Nhật ký AI | [AI_SUPPORT_LOG.md](ngay-28/AI_SUPPORT_LOG.md) |
 
-**Tính chất số liệu:** Số kinh tế là tình huống giả định đề A; mục tiêu 90 ngày và chính sách pilot là đề xuất có lý do, chưa có khách thật hoặc kết quả triển khai. Giá hai sản phẩm so sánh đã được mở kiểm tra tại nguồn chính thức ngày 15/12/2026. Outcome chỉ là giả thuyết định giá có điều kiện, phải có eval và đối soát trước thu tiền thật.
+**Phạm vi:** Số kinh tế là đề A có giả định điều chỉnh cache 4.096 token. Bộ test/ledger/dữ liệu đều tổng hợp và chạy local, không dùng dữ liệu khách thật. Không nhận 30/30 là độ chính xác Claude hoặc DPA dự thảo là hợp đồng đã có hiệu lực. Đơn vị thu tiền đã đổi thực chất từ Outcome bản đầu sang Usage.
 
 ## 2. Test người lạ
 
-Đưa [ONE-PAGER](ngay-28/ONE-PAGER.md) cho một người khác đọc 2 phút. Người đọc cần nói được: bán gì/cho ai/đơn vị tính tiền; mỗi đơn vị có lãi không và số chứng minh; gặp khách ở đâu và vì sao kênh đó. Không hỏi lại quá 3 câu.
-
-- Người đọc: Bạn cùng lớp, theo xác nhận của học viên trong phiên làm việc ngày 15/12/2026.
-- Trả lời được 3 câu mà không hỏi lại quá 3 câu: Có — học viên xác nhận “bạn cùng lớp đều cho kết quả tốt”. Chưa có số lượng câu hỏi lại cụ thể được cung cấp; không tự bổ sung lời nhận xét của người đọc.
+- Người đọc: Bạn cùng lớp, theo xác nhận của học viên ngày 15/12/2026.
+- Trả lời được 3 câu mà không hỏi lại quá 3 câu: Có theo phản hồi “bạn cùng lớp đều cho kết quả tốt”; chưa có số lượng câu hỏi lại cụ thể được cung cấp. Không tự tạo lời nhận xét của người đọc.
 
 | Câu bạn đọc hỏi lại | Bạn đã sửa gì trên ONE-PAGER |
 |---|---|
-| Không có câu hỏi cụ thể được cung cấp trong phản hồi “đều cho kết quả tốt”. | Giữ nội dung sau phản hồi tốt. Những sửa đã làm trước test: phân biệt cả tháng/ngoài giờ, ghi rõ số giả định, tách ngưỡng biên và sàn 3×. Không ghi các sửa này thành yêu cầu của người đọc. |
+| Học viên báo kết quả tốt, không cung cấp câu hỏi cụ thể. | Ghi đúng mức phản hồi đã nhận. Không gán các câu mô phỏng dưới đây cho bạn cùng lớp. Bản v2 được làm rõ đơn vị Usage và phạm vi bằng chứng sau tự rà soát. |
 
-Kết quả được ghi theo báo cáo của học viên, AI không quan sát trực tiếp buổi đọc. Khi có câu hỏi cụ thể hoặc số câu hỏi lại, cập nhật nguyên ý và ghi sửa tương ứng; không tự tạo phản hồi để điền bảng.
+### Hỏi–đáp mô phỏng theo yêu cầu học viên
 
-**Đã tự rà soát bằng AI, chưa phải test người lạ:** Làm rõ số 3.000 là cả tháng, ghi 70% là giả định, tách ngưỡng biên 60% khỏi sàn 3× và ghi vốn trả CAC trước. Các sửa này đã có trong One-Pager.
+Học viên yêu cầu AI tự xây câu trả lời bổ sung. Ba câu sau dùng tự rà độ rõ, **không phải bản ghi buổi đọc thật**. Khi đổi từ Outcome sang Usage, nên đưa bản mới cho người đọc xem lại trước đánh giá thương mại.
 
-**Trước nộp:** Test đã được học viên báo kết quả tốt; đọc lại các giả định, chạy `py scripts/tom_tat.py` và `py scripts/kiem_nop_bai.py`, rồi commit/push lên `main` và nộp link repo trên LMS. Không có xác nhận đã nộp LMS trong bản này.
+| Câu hỏi tự rà soát | Câu trả lời dự kiến | Chỉnh sửa có trong bản v2 |
+|---|---|---|
+| Trả tiền cho cuộc tự xong hay mọi cuộc được xử lý? | Usage 4.200đ/cuộc hợp lệ có phản hồi/chuyển người kèm ngữ cảnh; không thu API call, trùng, spam, demo hoặc lỗi trước phản hồi. Job tự xong là chỉ số chất lượng khác. | Ghi ngay Value metric và so sàn/trần cùng đơn vị. |
+| Biên gộp có chứng minh AI đúng và có lãi ròng chưa? | Chưa. 69,53% là biên kịch bản với chi phí đủ bốn lớp; chưa gồm CAC/chi phí chung/thuế, 70% containment là giả định, 30/30 local chỉ kiểm bộ quy tắc. | Ghi rõ chất lượng production chưa đo và phạm vi bằng chứng. |
+| Dữ liệu đã chắc chắn không dùng huấn luyện và xóa được hết chưa? | Đã đối chiếu chính sách API thương mại, có dự thảo và thử xóa logic local; tài khoản, cloud, chữ ký và xác nhận xóa provider chưa được kiểm. | Tách bằng chứng đã chạy khỏi cổng triển khai còn phụ thuộc bên ngoài. |
 
-**Kiểm chứng ngày 15/12/2026:** Bộ kiểm của lớp báo 0 lỗi, 0 cảnh báo. Đã tính lại bằng Microsoft Excel 16.0, thử containment 50%, biến thể HITL B, QA bằng 0, đầu vào thiếu và ngưỡng biên 60%, sau đó khôi phục đầu vào, lưu và mở lại file để kiểm tra. Công thức tự kiểm gốc, khóa bảo vệ và ba tab được giữ nguyên. Kết quả kiểm hình thức không thay thế việc giảng viên đánh giá lập luận hoặc bằng chứng thực tế.
+## 3. Kiểm chứng và trạng thái nộp
+
+- Chạy lại bằng thư viện chuẩn: `py scripts/run_evidence.py`, `py scripts/tom_tat.py`, `py scripts/kiem_nop_bai.py`.
+- Dashboard có nguồn và trường production/cohort trống; xuất lại workbook khi số nguồn đổi. Các script kiểm của lớp được giữ nguyên.
+- LMS: học viên xác nhận **“tôi nộp link rồi”** ngày 15/12/2026. AI không truy cập LMS hoặc tự tạo biên nhận. Các bổ sung tiếp tục đẩy vào cùng URL repo; nếu LMS chốt SHA tại lúc nộp, học viên cần cập nhật theo quy định lớp.
+- Hợp đồng/tài khoản có hiệu lực và dữ liệu production cần bên mua/nhà cung cấp xác nhận, không được tạo bằng cách đổi nhãn trong tài liệu.

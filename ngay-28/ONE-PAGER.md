@@ -9,20 +9,20 @@
 
 ## 2 · Trả theo cái gì
 
-- Value metric: Outcome, một hội thoại AI hoàn thành, không chuyển người/mở lại cùng vấn đề trong 24 giờ · Vì sao: attribution, autonomy trung bình; chỉ thu thật sau eval và đối soát pilot.
-- Chi phí mỗi job: 1.821đ · Sàn: 5.462đ/job · Trần: 6.000đ/job · Giá bán: 6.000đ/job · Biên lãi gộp: 69,66%.
-- Ngưỡng sống còn: containment ≥53,10% để biên ≥60%; giữ sàn 3x cần ≥63,72% · Eval hiện tại: 70% giả định đề A, chưa đo thật.
+- Value metric: Usage, một hội thoại hợp lệ được xử lý, gồm chuyển người · Vì sao: attribution/autonomy trung bình; chưa có bằng chứng để thu Outcome.
+- Chi phí mỗi job: 1.828đ/job hoàn thành · Sàn: 3.839đ/Usage · Trần: 4.200đ/Usage · Giá bán: 4.200đ/Usage · Biên lãi gộp: 69,53%.
+- Ngưỡng sống còn: ≥1.499,48 Usage/tháng để biên ≥60%; giữ sàn 3x cần ≥2.306,45 · Eval hiện tại: 3.000 Usage/tháng và containment 70% theo đề; chưa đo production.
 
 ## 3 · Gặp khách ở đâu
 
-- Pain moment: 21h30, giám đốc thấy tin hỏi học phí chưa trả lời trong Zalo OA/fanpage → Điểm nhúng: inbox hiện tại, có chuyển người.
-- Kênh 90 ngày: Sales-led, founder bán trực tiếp · Ngân sách CAC: 105.319.296đ · Chi phí thật: 25.000.000đ theo đề · Gấp: 4,21 lần.
-- Tháng 1: Linh học với 3 pilot trả phí · Tháng 2–3: Linh đạt 8 khách lũy kế, retention ≥80%, CAC ≤25 triệu · Tháng 4+: chỉ mở rộng sau 2 tháng đạt cổng chất lượng/kinh tế.
+- Pain moment: 21h30, giám đốc thấy tin hỏi học phí chưa trả lời trên Zalo OA/fanpage → Điểm nhúng: inbox hiện tại có chuyển người.
+- Kênh 90 ngày: Sales-led, founder bán trực tiếp · Ngân sách CAC: 105.130.059,26đ · Chi phí thật: 25.000.000đ theo đề · Gấp: 4,21 lần.
+- Tháng 1: Linh học với 3 pilot trả phí · Tháng 2–3: đạt 8 khách lũy kế, retention ≥80%, CAC ≤25 triệu · Tháng 4+: chỉ mở rộng sau 2 tháng qua cổng chất lượng và kinh tế.
 
 ## 4 · Vì sao họ tin
 
-- Bịa? nguồn duyệt, QA và luật dừng đề xuất · Dữ liệu? yêu cầu no-training, chưa chốt nhà cung cấp/DPA · Nếu ngừng hoạt động? khách giữ tài khoản nguồn; xuất CSV/JSON cần thử trước pilot.
-- Bằng chứng đã có: mô hình chi phí, bản nháp rủi ro/luật dừng, báo cáo mẫu · Còn thiếu (deadline): Linh làm eval 18/12/2026, DPA và thử xuất/xóa 20/12/2026, dashboard 22/12/2026.
-- Báo cáo tháng cho người giữ tiền: 2.100 hội thoại tự xong, 900 ca chuyển, hóa đơn 12,6 triệu, 180 lịch học thử; đều là số đề A.
+- Bịa? nguồn duyệt, QA, luật dừng; 30 ca local đã thử, chưa eval LLM · Dữ liệu? đã đối chiếu no-training/DPA API thương mại Anthropic; chưa chấp nhận tài khoản · Nếu ngừng hoạt động? đã thử xuất/xóa logic local, cloud còn phải kiểm.
+- Bằng chứng đã có: báo cáo eval tham chiếu, ledger, 8 kiểm tra dữ liệu, dashboard, thẩm định và dự thảo DPA · Còn thiếu (deadline): Linh chốt eval LLM 18/12/2026, tài khoản/DPA/cloud 20/12/2026, log production 22/12/2026.
+- Báo cáo tháng cho người giữ tiền: 3.000 Usage/hóa đơn 12,6 triệu; 2.100 job tự xong; 900 ca chuyển; 180 lịch học thử. Số đề A.
 
-*Giá áp dụng mô hình 3.000 cuộc thử cả tháng, 45% ngoài giờ; không hứa thay hai nhân viên. Hoàn vốn CAC 2,85 tháng nếu giữ khách, cần vốn trả trước; chưa có khách thật. Bạn cùng lớp đọc thử báo kết quả tốt.*
+*Quota 3.000 cuộc/tháng, ưu tiên khách từ 2.500. Cache điều chỉnh 4.096 token, cần kiểm hit thực. Không suy kết quả tổng hợp thành chất lượng production hoặc hứa thay toàn bộ hai tư vấn viên.*

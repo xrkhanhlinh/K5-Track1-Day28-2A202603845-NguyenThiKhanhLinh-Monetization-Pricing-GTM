@@ -36,12 +36,18 @@
 
 ## Định nghĩa một job
 
-- Một job là: Một phiên hội thoại tư vấn có nhu cầu hợp lệ được AI xử lý đủ theo nguồn trung tâm duyệt hoặc xác nhận lịch thành công, không chuyển người, và trong 24 giờ sau câu trả lời cuối không phát sinh mở lại cùng vấn đề; một phiên chỉ được tính một lần sau đối soát.
+- Một job là: Một phiên hội thoại tư vấn có nhu cầu hợp lệ được AI xử lý đủ theo nguồn trung tâm duyệt hoặc xác nhận lịch thành công, không chuyển người, và trong 24 giờ sau câu trả lời cuối không phát sinh mở lại cùng vấn đề; một phiên chỉ được tính một lần sau đối soát vào số job hoàn thành. Đây là đơn vị đo chất lượng/chi phí, khác đơn vị tính tiền Usage.
 
 | Phép kiểm | Trả lời |
 |---|---|
 | Khách có coi đó là giá trị không (không phải "một lần gọi API")? | Có: một nhu cầu được xử lý xong để tư vấn viên không cần trả lời tiếp. Số lượt mô hình bên trong không làm tăng hóa đơn. |
-| Đếm tự động được không? Đếm bằng gì? | Có thể đếm qua conversation_id, trung tâm, resolved_by=AI, trạng thái tác vụ, phiên bản nguồn, cờ handoff và sự kiện reopen cùng vấn đề trong 24 giờ. Đặc tả nằm trong EVIDENCE_PACK.md; chưa có log chạy thật. |
+| Đếm tự động được không? Đếm bằng gì? | Có thể đếm qua conversation_id, trung tâm, resolved_by=AI, trạng thái tác vụ, phiên bản nguồn, cờ handoff và sự kiện reopen cùng vấn đề trong 24 giờ. Đã thử bộ đếm với log tổng hợp và mốc trước/đúng/sau 24 giờ; chưa có log OA hoặc LLM production. |
 | Viết thành câu chặt được không? | Chỉ tính phiên đủ điều kiện, không chuyển người, không mở lại trong cửa sổ 24 giờ. Loại spam, phiên thử nội bộ, trùng ID, ca không có nguồn và ca tranh chấp chưa xác minh; phiên cuối tháng được chốt sau cửa sổ theo dõi. |
 
-**Giới hạn cần kiểm chứng:** Im lặng không chứng minh khách hài lòng. Pilot phải lấy mẫu QA, xem ca mở lại và cho phép trung tâm khiếu nại trong 7 ngày trước chốt hóa đơn (`channel!H20`). Containment 70% của đề chỉ là giả định cho chính quy tắc này, phải đo lại bằng eval thật. Báo giá áp dụng phân khúc 2.500–3.000 cuộc thử/tháng; vượt công suất 3.000 cần thỏa thuận mới, không chạy vô hạn (`price!H17:H19`).
+**Giới hạn cần kiểm chứng:** Im lặng không chứng minh khách hài lòng. Pilot phải lấy mẫu QA, xem ca mở lại và cho phép trung tâm khiếu nại trong 7 ngày trước chốt hóa đơn Usage (`channel!H20`). Containment 70% của đề chỉ là giả định cho chính quy tắc này, phải đo lại bằng eval thật. Báo giá áp dụng phân khúc 2.500–3.000 cuộc thử/tháng; vượt công suất 3.000 cần thỏa thuận mới, không chạy vô hạn (`price!H17:H19`).
+
+## Đơn vị tính tiền Usage
+
+Một cuộc hợp lệ được tính một lần theo `(tenant_id, conversation_id)` khi hệ thống đã phản hồi hoặc chuyển tư vấn viên kèm ngữ cảnh. Cùng phiên có nhiều lượt API vẫn là một đơn vị; không đếm spam, demo nội bộ, trùng, hoặc lỗi trước phản hồi. Một phiên chuyển người có thể là Usage dù không phải job AI hoàn thành. Khách phải được giải thích và đồng ý điều này trước mua. Phí là 4.200đ/cuộc, tối đa 3.000 cuộc hợp lệ/tháng; vượt quota cần thỏa thuận mới.
+
+Bộ đếm tham chiếu đã chạy trong `scripts/pilot_reference.py` và `evidence/ledger_test_results.json`, gồm trùng phiên, spam/demo, lỗi trước phản hồi, khóa theo trung tâm và ca mở lại/chuyển người muộn. Kết quả này dùng dữ liệu tổng hợp, chưa xác minh adapter Zalo OA/fanpage.

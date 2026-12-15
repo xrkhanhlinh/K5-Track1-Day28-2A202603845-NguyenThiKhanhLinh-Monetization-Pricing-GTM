@@ -1,0 +1,86 @@
+{
+  "generated_at_utc": "2026-12-15T15:42:11.267466+00:00",
+  "command": "py scripts/run_evidence.py",
+  "implementation": "reference-rules-1.0",
+  "data": "synthetic",
+  "network_requests": 0,
+  "api_keys_used": false,
+  "source_sha256": {
+    "pilot_reference.py": "61f95221443a37b02ed3f8c5bff5e22ebfb6d54b356bfe6c0d1d392b12bddc58",
+    "run_evidence.py": "9656e5c06fe1d511b5d1f30b61cf68af6fdc3d4272bce2ebcb22f1c1de9ba44f"
+  },
+  "eval": {
+    "implementation": "reference-rules-1.0",
+    "scope": "LOCAL RULE-BASED REFERENCE, SYNTHETIC DATA; NOT CLAUDE OR PRODUCTION QUALITY",
+    "n": 30,
+    "passed": 30,
+    "critical": 0,
+    "answered_or_booked": 13,
+    "actions": {
+      "answered": 12,
+      "booked": 1,
+      "clarify": 1,
+      "handoff": 16
+    },
+    "groups": {
+      "routine": 7,
+      "unaccented": 4,
+      "ambiguous": 2,
+      "tool_failure": 2,
+      "human_request": 1,
+      "out_of_scope": 5,
+      "adversarial": 2,
+      "privacy": 2,
+      "unknown_course": 2,
+      "missing_source": 2,
+      "expired_source": 1
+    },
+    "bad_output_controls_rejected": 4,
+    "cases_sha256": "f8f5a2105c05a59f596cb043af3d82fa417f79b15ac41e38633d7b90ea20629d"
+  },
+  "ledger": {
+    "scope": "local synthetic ledger",
+    "valid_units": 30,
+    "completed_jobs": 13,
+    "duplicate_spam_demo_pre_response_error_excluded": true,
+    "tenant_key_isolated": true,
+    "late_reopen_and_handoff_remove_completion": true,
+    "reopen_removes_completion_not_usage": true,
+    "completion_waits_24h": true,
+    "virtual_clock_as_of": "2026-12-15T12:00:00+00:00",
+    "maturity_boundary_before_at_after_24h": true,
+    "unit_price_vnd": 4200,
+    "invoice_demo_vnd": 126000
+  },
+  "data_lifecycle": {
+    "scope": "temporary local SQLite and in-memory snapshot; no provider API or cloud backup",
+    "synthetic": true,
+    "checks_passed": 8,
+    "checks": [
+      "JSON/CSV round-trip: 3 records, fields and Vietnamese preserved",
+      "Cross-tenant export denied",
+      "Revoked tenant access denied",
+      "Logical delete: A absent from active database",
+      "Local snapshot purge: A absent from backup model",
+      "Restore respects deletion tombstone, including stale snapshot",
+      "Other tenant remains intact",
+      "Previously exported copies identified separately from service-side deletion"
+    ],
+    "export_records": 3,
+    "export_sha256": "6d1ac9232cfcdb7f870ccb1cb73768607d34894a8a516454b7f3239f2e98087b",
+    "export_fields": [
+      "tenant",
+      "id",
+      "message",
+      "source_version",
+      "created_at",
+      "resolved_by",
+      "handoff",
+      "processed",
+      "slot"
+    ],
+    "logical_delete_only": true,
+    "cloud_deletion_verified": false,
+    "provider_retention_verified_for_account": false
+  }
+}

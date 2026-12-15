@@ -1,67 +1,52 @@
-# Ca Tối AI: hồ sơ pilot đề xuất
+# Ca Tối AI: hồ sơ bằng chứng và cổng triển khai
 
-Ngày soạn: 15/12/2026. Chủ trì: Nguyễn Thị Khánh Linh. Phạm vi: đề A, dữ liệu tình huống giả định. Tệp này là văn bản thiết kế để người duyệt mua xem khi không có người demo; các quy trình chưa được nhận là đã triển khai. Không có dữ liệu khách thật.
+Ngày cập nhật 15/12/2026. Chủ trì: Nguyễn Thị Khánh Linh. Phạm vi đã chạy: bộ quy tắc và quy trình local, dùng dữ liệu tổng hợp. Giá trị tài chính là tình huống đề A có điều chỉnh cache; không có dữ liệu khách thật hoặc chữ ký nhà cung cấp.
 
-## 1. Quy tắc đối soát một job
+## 1. Đối soát Usage và job hoàn thành
 
-Mỗi phiên có conversation_id, tenant_id, thời gian bắt đầu/kết thúc, resolved_by, source_version, loại nhu cầu, kết quả tác vụ nếu có, handoff_reason và reopen_reason. Dùng ID giả trong tài liệu public, không ghi tên hoặc số điện thoại thật. Một phiên chỉ có một sự kiện cuối cùng dùng tính tiền.
+Usage tính một lần theo `(tenant_id, conversation_id)` khi phiên hợp lệ đã được phản hồi hoặc chuyển người kèm ngữ cảnh. Không đếm API call, spam, demo, trùng và lỗi trước phản hồi. Job hoàn thành yêu cầu AI xử lý đủ theo nguồn được duyệt, không handoff hoặc reopen cùng vấn đề, đủ cửa sổ 24 giờ và qua QA. Job hoàn thành dùng phân tích chất lượng/chi phí, không là đơn vị hóa đơn hiện tại.
 
-Job được tính khi có nhu cầu hợp lệ, được AI trả lời đủ từ nguồn đã duyệt hoặc hoàn tất đặt lịch thành công, không chuyển người, không mở lại cùng vấn đề trong 24 giờ. Im lặng chỉ là tín hiệu vận hành, phải kiểm QA và khiếu nại. Nếu không đủ log thì không có bằng chứng tính tiền. Ca cuối tháng chờ đủ cửa sổ theo dõi rồi mới chốt. Spam, thử nội bộ, trùng ID và ca tranh chấp chưa xác minh không được tính. Trung tâm có 7 ngày khiếu nại hóa đơn theo đề xuất `channel!H20`.
-
-| Tình huống minh họa | Được tính job không | Căn cứ |
-|---|---|---|
-| Hỏi học phí, trả lời theo bản được duyệt, không chuyển/mở lại | Có sau 24 giờ và QA/đối soát | Một tác vụ tư vấn hoàn tất, không phải một lượt mô hình |
-| Khách yêu cầu người thật sau câu trả lời AI | Không | Có handoff, không gọi là AI tự hoàn thành |
-| Đặt lịch nhưng API lịch trả lỗi | Không | Tác vụ chưa thành công; chuyển người |
-| Khách quay lại cùng vấn đề trong 24 giờ | Không | Reopen, bỏ kết quả tạm tính |
-| Hỏi vấn đề mới sau một phiên đã được chốt | Có thể tạo phiên mới | Phải có nhu cầu khác và ID mới, tránh tự cắt vụn để tăng hóa đơn |
-| Không có log nguồn hoặc bị phản ánh sai học phí | Không cho tới xác minh | Thiếu bằng chứng, không lấy im lặng làm bằng chứng đúng |
-
-Bảng trên là test case thiết kế, chưa là kết quả chạy phần mềm. Chỉ số containment 70% lấy từ đề và phải đo lại theo định nghĩa này.
+Bộ đếm đã thử 30 phiên local; 13 job hoàn thành, 30 Usage. Mutation kiểm phiên trùng, spam/demo, pre-response timeout, khóa tenant, handoff/reopen muộn, cửa sổ chưa đủ. Xem `evidence/ledger_test_results.json`. Các bản ghi là snapshot theo thứ tự thời gian; cờ handoff/reopen không được xóa bởi snapshot sau.
 
 ## 2. Rủi ro và trách nhiệm
 
-| Rủi ro | Ai chịu phần việc | Cách xử lý và tài liệu người mua cần |
-|---|---|---|
-| Báo sai học phí hoặc lịch | Trung tâm duyệt nguồn; startup quản lý phiên bản, truy xuất và lỗi sản phẩm | Giữ source_version; dừng nhóm nội dung sai; sửa thông báo và điều chỉnh job bị tính sai. Hợp đồng cần nêu trách nhiệm khắc phục và giới hạn bồi hoàn. |
-| Ca chuyển không có người nhận | Trung tâm bố trí tư vấn viên, startup phát tín hiệu và lưu hàng chờ | Trước pilot chốt giờ trực, đường liên lạc khẩn và SLA khả thi. Đề xuất phản hồi ca khẩn 15 phút ở channel!H19, chưa phải SLA đã ký. |
-| Tính nhầm job để thu phí | Startup cung cấp sổ đối soát; trung tâm xác minh ngoại lệ | Xuất log theo ID; không thu ca tranh chấp chưa xác minh; thu hồi kết quả khi phát hiện reopen. |
-| Lộ dữ liệu hoặc gửi thừa thông tin | Startup giảm dữ liệu và phân quyền; trung tâm duyệt dữ liệu nguồn | Bản đồ luồng dữ liệu, danh sách bên xử lý phụ, thời hạn lưu/xóa và DPA trước gửi dữ liệu thật. |
-| Mất dịch vụ hoặc doanh nghiệp dừng hoạt động | Startup chuẩn bị xuất dữ liệu; trung tâm giữ quyền tài khoản nguồn | Thử xuất/đọc lại dữ liệu và quy trình chuyển sang người trước pilot. |
+| Rủi ro | Startup chịu phần việc | Trung tâm chịu phần việc | Bằng chứng/cổng |
+|---|---|---|---|
+| Sai học phí/lịch | Quản lý truy xuất và phiên bản, QA, sửa lỗi sản phẩm, điều chỉnh hóa đơn | Duyệt và cập nhật nguồn trước sử dụng | Eval nguồn hết hạn/lỗi lịch đã chạy local; phải kiểm LLM và dữ liệu thật trước tự động. |
+| Khách bị bỏ ở ca chuyển | Lưu ngữ cảnh, phát handoff và theo dõi | Bố trí người trực và xác nhận SLA khả thi | Có rule chuyển và log local; chưa kiểm adapter OA hoặc trực ca. |
+| Tính tiền nhầm | Ledger duy nhất theo tenant/phiên, loại ngoại lệ, xuất đối soát | Kiểm Usage tính cả ca chuyển và khiếu nại trong cửa sổ thỏa thuận | Ledger mutation tests; không tự đổi metric sau khi khách đã mua. |
+| Lộ dữ liệu | Giảm định danh, phân quyền, điều tra và thông báo theo hợp đồng | Duyệt dữ liệu nguồn, quyền sử dụng và yêu cầu chủ thể dữ liệu | DATA_PROCESSING_DRAFT.md, VENDOR_REVIEW.md và local lifecycle receipt; chưa có DPA dự án có hiệu lực. |
+| Dịch vụ ngừng | Cung cấp xuất và quy trình rời dịch vụ | Giữ quyền OA/fanpage và bản xuất | 8 kiểm tra lifecycle local, chưa phải xóa vật lý/cloud/provider. |
 
-Chưa có hợp đồng hoặc phê duyệt của khách. Linh chịu trách nhiệm hoàn thiện bản có xác nhận trước 19/12/2026; chưa ký thì không tự nhận đã chuyển hết rủi ro cho khách.
+Không nhận đã có giới hạn bồi thường hay phân chia trách nhiệm được bên mua chấp thuận. Linh xác nhận trước 19/12/2026.
 
-## 3. Cổng trước pilot, luật dừng và mở lại
+## 3. Cổng, dừng và mở lại
 
-1. Trước pilot: trung tâm duyệt nguồn học phí/lịch, xác nhận phạm vi và quy tắc đếm, bố trí người nhận ca khó; có eval giữ lại, DPA đáp ứng điều kiện dữ liệu và bài thử xuất/xóa. Chưa đủ thì chỉ thử bằng dữ liệu tổng hợp.
-2. Cho từng câu trả lời: thiếu nguồn, nguồn hết hạn, lịch lỗi, nội dung ngoài phạm vi hoặc khách muốn người thì chuyển người. Không dùng một ngưỡng confidence chưa được hiệu chuẩn làm bằng chứng đúng.
-3. Dừng ngay nhóm nội dung khi phát hiện báo sai học phí, lộ thông tin hoặc xác nhận lịch không tồn tại. Nếu lỗi không cô lập được, tắt trả lời tự động toàn trung tâm và thông báo người phụ trách.
-4. Mở lại sau khi sửa nguồn/cấu hình, chạy lại các ca lỗi và ca giữ lại liên quan, QA kiểm log, người phụ trách trung tâm đồng ý. Giữ bản nguồn cũ để rollback; không coi sửa prompt là đã hết lỗi.
-5. Cổng kinh tế: containment dưới 64% ở mức giá/chi phí hiện tại hoặc biên dưới 60% thì tạm dừng nhận thêm khách, kiểm phí API, cache và phạm vi. Đây là cổng kế hoạch, phải tính lại khi đầu vào đổi.
+1. Trước pilot dữ liệu thật: duyệt nguồn, điều kiện tính Usage và quota; eval LLM trên bộ ca giữ riêng và rà độc lập; chốt tài khoản thương mại/DPA, cloud/region, phân quyền; thử xuất/xóa trên hệ thống đã chọn. Chưa đủ thì chỉ thử dữ liệu tổng hợp.
+2. Theo phiên: thiếu/hết hạn nguồn, lịch lỗi, khách muốn người hoặc ngoài phạm vi thì chuyển người. Không lấy confidence chưa hiệu chuẩn làm bằng chứng đúng.
+3. Dừng nhóm nội dung ngay khi phát hiện sai học phí, xác nhận lịch không tồn tại hoặc lộ thông tin. Không cô lập được thì tắt tự động toàn trung tâm, giữ luồng người.
+4. Mở lại sau sửa nguồn/cấu hình, chạy lại ca lỗi và ca giữ riêng, kiểm log và được người phụ trách trung tâm đồng ý. Giữ phiên bản để rollback.
+5. Cổng kinh tế Usage: nhận khách dự kiến từ 2.500 cuộc/tháng, quota 3.000; theo dõi biên ≥60%, chi phí/cuộc và cache hit. Nếu giá không đủ bù biến phí theo mục tiêu, tăng volume không cứu được mô hình.
 
-Các bước là thiết kế viết mới nối Day 23. Linh phụ trách diễn tập trước 20/12/2026, chưa có bằng chứng đã diễn tập.
+Các rule an toàn đã diễn tập trong môi trường tham chiếu local. Không suy thành đã triển khai cloud/OA hoặc được người mua duyệt. Linh chốt cổng triển khai trước 20/12/2026.
 
-## 4. Dữ liệu, huấn luyện và phương án rời dịch vụ
+## 4. Dữ liệu và rời dịch vụ
 
-Không có nhà cung cấp API/hạ tầng đã chốt. Trước dữ liệu thật phải điền và xác nhận: bên xử lý, vùng lưu, ai được truy cập, no-training, retention của API và bản sao lưu, cách xóa, thông báo sự cố và quyền xuất.
+Đã có thẩm định chính sách API thương mại Anthropic và dự thảo xử lý dữ liệu của Ca Tối AI. API mặc định no-training theo nguồn chính thức có các ngoại lệ được nêu; DPA của Anthropic tích hợp khi chấp nhận Commercial Terms. Chưa có tài khoản/hợp đồng dự án được chấp nhận, cloud/region chưa chọn. Không tự nhận zero retention hoặc dữ liệu chỉ ở Việt Nam.
 
-Thiết kế đề xuất: trung tâm giữ tài khoản OA/fanpage và tài liệu nguồn; máy chủ chỉ chuyển phần văn bản tối thiểu; giảm thông tin định danh trước API; phân quyền theo trung tâm, bảo vệ khóa, mã hóa khi truyền/lưu theo lựa chọn hạ tầng được kiểm chứng. Không hứa “không huấn luyện” chỉ vì dùng API. Yêu cầu điều khoản bằng văn bản và kiểm cấu hình.
+Bài thử local tạo SQLite và snapshot tổng hợp trong thư mục tạm, xuất CSV/JSON, đọc lại, chặn sai tenant, thu hồi quyền, xóa logic và lọc snapshot restore bằng tombstone. Dữ liệu tenant B giữ nguyên. Bản đã xuất do khách giữ được ghi riêng, không bị gọi là đã xóa. Không chứng minh xóa vật lý ổ đĩa hoặc xác nhận Anthropic/cloud đã xóa dữ liệu.
 
-Đề xuất giữ log phục vụ đối soát tối đa 30 ngày nếu hợp đồng không yêu cầu khác. Khi kết thúc dịch vụ, cung cấp CSV/JSON cùng tài liệu trường, đề xuất cửa sổ tải 30 ngày, thu hồi khóa, xóa dữ liệu hoạt động và để bản sao lưu hết hạn tối đa 30 ngày sau xóa. Đề xuất thông báo dừng trước 30 ngày khi có thể. Các mốc là giả định chính sách cần thỏa thuận, không phải quy định pháp lý hoặc khả năng đã triển khai.
+Xem `evidence/data_lifecycle_results.json`, `DATA_PROCESSING_DRAFT.md`, `VENDOR_REVIEW.md`. Trước production, lặp lại trên dịch vụ và backup thật, chốt retention và receipt, Linh phụ trách trước 20/12/2026.
 
-Bài thử bắt buộc trước pilot: tạo dữ liệu tổng hợp, xuất đủ các trường, đọc lại và đối soát số bản ghi; kiểm thu hồi quyền và bằng chứng xóa trên dịch vụ lẫn backup. Linh phụ trách hoàn thành trước 20/12/2026. Chưa có kết quả thử trong repo.
+## 5. Eval và dashboard
 
-## 5. Eval và operating dashboard cần bổ sung
+Đã có `evidence/EVAL_REPORT.md`, 30 ca input/gold/output, bốn negative controls, manifest/hash và mã chạy `py scripts/run_evidence.py`. Tỷ lệ 30/30 đo khớp quy tắc local; chưa là kết quả Claude. Bộ ca nhiều ngoại lệ và nhãn do AI soạn, cần người rà độc lập trước áp dụng production. 70% containment trong tài chính vẫn là giả định đề, không thay bằng 13/30.
 
-Eval Day 21: Linh thiết kế bộ ca độc lập với tập tinh chỉnh, gồm câu thường gặp và ca khó. Báo riêng tỷ lệ đúng theo người chấm, containment, handoff, reopen và sai học phí/lịch; không lấy containment làm accuracy. Có đánh dấu phiên bản nguồn/mô hình và lưu ngoại lệ. Deadline bản đầu: 18/12/2026.
+`evidence/OPERATING_DASHBOARD.xlsx` có tám chỉ số và nguồn. Những số local, số kế hoạch và production được đánh dấu khác nhau; production containment/retention thiếu dữ liệu hiển thị n.a. Source tab có trường nhập số thực. Dashboard là snapshot của run_manifest, cần xuất lại khi nguồn đổi. Không dùng điểm local để bật cổng mở rộng. Linh chạy LLM trước 18/12/2026, nối log thật trước 22/12/2026.
 
-| Chỉ số dự kiến nối Day 27 | Định nghĩa | Cổng/điều tra |
-|---|---|---|
-| Containment sau đối soát | Job AI hoàn thành / cuộc thử hợp lệ | So 64% ở mô hình hiện tại, và điều tra ca bị loại |
-| Chi phí/job | COGS đủ bốn lớp / job hoàn thành | Đối chiếu sàn 3x và biên ≥60% |
-| Cache, token và retry | Theo request log và hóa đơn API | So với giả định đề, chạy lại mô hình khi lệch |
-| Sai học phí/lịch và reopen | Sự kiện xác nhận lỗi hoặc mở lại cùng vấn đề | Lỗi học phí/lịch dẫn tới dừng nhóm nội dung liên quan |
-| Ca chuyển và thời gian nhận ca | Handoff và timestamp nhận của tư vấn viên | Đối chiếu SLA đã thỏa thuận, không bỏ ca quá hạn |
-| Retention và CAC theo cohort | Khách đủ kỳ còn trả / khách đủ kỳ; tổng chi phí bán / khách mới trả phí | So mục tiêu 80% và CAC tối đa 25 triệu, chưa có dữ liệu đo thật |
+## 6. Liên kết và trạng thái bàn giao
 
-Đây là danh mục thiết kế, chưa có dashboard kết nối log thật. Linh dựng và thử cảnh báo trước 22/12/2026. Bộ số kinh tế đã có ở 3-cost-price.xlsx; báo cáo tháng mẫu ở 5-trust.md.
+- [Nguồn phương pháp Day 21–27](evidence/PRIOR_WORK.md): đã đối chiếu, khác sản phẩm.
+- [Báo cáo eval](evidence/EVAL_REPORT.md), [sổ Usage](evidence/ledger_test_results.json), [kiểm dữ liệu](evidence/data_lifecycle_results.json).
+- [Dashboard](evidence/OPERATING_DASHBOARD.xlsx), [thẩm định nhà cung cấp](evidence/VENDOR_REVIEW.md), [dự thảo DPA](evidence/DATA_PROCESSING_DRAFT.md).
+- README ghi test người lạ và hỏi–đáp mô phỏng tách biệt. LMS đã nộp theo xác nhận của học viên; không có receipt LMS do AI kiểm trực tiếp.

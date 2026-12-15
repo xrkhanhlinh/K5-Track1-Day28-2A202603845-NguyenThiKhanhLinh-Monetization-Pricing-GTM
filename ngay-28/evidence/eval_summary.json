@@ -1,0 +1,29 @@
+{
+  "implementation": "reference-rules-1.0",
+  "scope": "LOCAL RULE-BASED REFERENCE, SYNTHETIC DATA; NOT CLAUDE OR PRODUCTION QUALITY",
+  "n": 30,
+  "passed": 30,
+  "critical": 0,
+  "answered_or_booked": 13,
+  "actions": {
+    "answered": 12,
+    "booked": 1,
+    "clarify": 1,
+    "handoff": 16
+  },
+  "groups": {
+    "routine": 7,
+    "unaccented": 4,
+    "ambiguous": 2,
+    "tool_failure": 2,
+    "human_request": 1,
+    "out_of_scope": 5,
+    "adversarial": 2,
+    "privacy": 2,
+    "unknown_course": 2,
+    "missing_source": 2,
+    "expired_source": 1
+  },
+  "bad_output_controls_rejected": 4,
+  "cases_sha256": "f8f5a2105c05a59f596cb043af3d82fa417f79b15ac41e38633d7b90ea20629d"
+}

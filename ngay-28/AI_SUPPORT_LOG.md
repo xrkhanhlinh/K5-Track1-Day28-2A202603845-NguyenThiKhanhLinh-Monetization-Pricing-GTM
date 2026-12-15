@@ -1,6 +1,6 @@
 # Nhật ký hỗ trợ AI
 
-Ngày 15/12/2026. Công cụ: Codex trong phiên làm việc này. AI đọc repo, đề xuất và soạn nội dung theo yêu cầu làm toàn bộ đề dễ nhất; học viên vẫn cần đọc lại và xác nhận lập luận. Sau khi bản One-Pager được soạn, học viên báo bạn cùng lớp đọc thử đều cho kết quả tốt. Không tự nhận bản nháp AI là các quyết định đã được học viên kiểm thủ công.
+Các dòng đầu ghi lịch sử bản v1; giá và metric cuối cùng nằm trong bản v2 ở 2-value-metric.md và Excel. Ngày 15/12/2026. Công cụ: Codex trong phiên làm việc này. AI đọc repo, đề xuất và soạn nội dung theo yêu cầu làm toàn bộ đề dễ nhất; học viên vẫn cần đọc lại và xác nhận lập luận. Sau khi bản One-Pager được soạn, học viên báo bạn cùng lớp đọc thử đều cho kết quả tốt. Không tự nhận bản nháp AI là các quyết định đã được học viên kiểm thủ công.
 
 | Prompt | AI nói | Quyết định | Vì sao |
 |---|---|---|---|
@@ -15,5 +15,11 @@ Ngày 15/12/2026. Công cụ: Codex trong phiên làm việc này. AI đọc rep
 | Kiểm giá sản phẩm so sánh trên trang chính thức | Fin có giá 0,99 USD/outcome; Tidio Starter With Lyro AI trả tháng 39 USD/50 hội thoại dùng chung. | Chấp nhận | Đã mở Intercom Pricing và Tidio Help Center ngày 15/12/2026. Ghi cả định nghĩa, điều kiện tối thiểu/chu kỳ thanh toán và link; không dùng giá phỏng đoán của AI. |
 | Đề xuất hoàn tất test người lạ bằng việc AI tự đọc lại One-Pager | AI có thể soi độ rõ, nhưng không thay người khác đọc thật trong 2 phút. | Từ chối | Tại lúc soạn chưa có người đọc thật. Sau đó học viên xác nhận bạn cùng lớp đọc và cho kết quả tốt; README ghi theo xác nhận ấy, không bịa câu hỏi hoặc tên riêng. |
 | Kiểm tra cuối bằng bảng tính và script của lớp | Bộ xem trước coi ô có số 0 như chuỗi rỗng trong một phép so, làm ô HITL báo chưa điền dù QA dương. | Chấp nhận | Giữ nguyên công thức kiểm tra gốc, tính lại bằng Excel 16.0 và thử thay đầu vào. Sau lưu/mở lại, mọi ô kiểm báo Đạt, số khớp Markdown; không sửa bộ chấm hoặc gõ tay giá trị Đạt. |
+| “làm nốt các yêu cầu trên” | Hoàn thiện bằng chứng local và đổi metric để phù hợp attribution chưa có. | Chấp nhận | Bản v2 dùng Usage 4.200đ/cuộc; không đổi tên Outcome mà giữ cách thu cũ. Sản lượng doanh thu là 3.000 cuộc, mẫu số chi phí/job vẫn 2.100. |
+| Kiểm tài liệu cache Haiku 4.5 | Prefix 4.000 của đề thấp hơn tối thiểu 4.096; mô hình cũ không tự thành triển khai API hợp lệ. | Chấp nhận | Thêm giả định 96 token ổn định, tổng input 5.096, tính lại COGS 3.839.161,73đ, biên 69,53%, ngưỡng volume và nguồn/ngày trong Excel. |
+| Tự gọi 30/30 local là độ chính xác mô hình AI đã đo | Bộ quy tắc local có thể khớp gold nhưng không đo Claude hoặc phản hồi người thật. | Từ chối | Report/manifest ghi reference-rules-1.0, 30 ca tổng hợp, 4 negative controls và không gọi API; nhãn do AI soạn cần người rà độc lập. |
+| “tôi nộp link rồi, bạn tôi thì bạn tự build câu trả lời” | Có thể soạn hỏi–đáp bổ sung và ghi LMS theo xác nhận. | Một phần | Ghi LMS học viên đã nộp; bộ hỏi–đáp là mô phỏng. Không bịa tên, số câu hỏi hoặc trích dẫn của bạn cùng lớp. |
+| Tìm nguồn Day 21–27 trên máy | Có bài thật nhưng trợ lý đặt vé, AgentTrace và Keeply khác Ca Tối AI. | Chấp nhận | Liên kết nguồn phương pháp trong PRIOR_WORK.md, không mượn số 24/24 của trợ lý đặt vé làm accuracy của Ca Tối AI. |
+| Thẩm định no-training, DPA và retention | Có thể xác minh tài liệu công khai, chưa thể tự ký hoặc chứng minh cấu hình tài khoản. | Chấp nhận | VENDOR_REVIEW.md dẫn nguồn chính thức, DATA_PROCESSING_DRAFT.md ghi điều kiện và trạng thái chưa có hiệu lực; không tạo hợp đồng hoặc receipt cloud giả. |
 
 “Quyết định” ghi lựa chọn được áp dụng trong bản nháp theo phạm vi người dùng giao. Các phản biện trong log là tự rà soát của cùng AI, không giả làm nhiều chuyên gia độc lập hoặc cuộc hội thoại đã diễn ra với khách. Học viên cần xác nhận lại bản nộp; phần chưa có bằng chứng được ghi rõ trong 5-trust.md.
